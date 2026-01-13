@@ -1,0 +1,96 @@
+<div class="container page">
+    <div class="page-title">
+        <h1>เพิ่มข้อมูลพนักงาน</h1>
+    </div>
+
+    <div>
+        <kendo-toolbar>
+            <kendo-toolbar-button [text]="'<< ย้อนกลับ'" (click)="back()"></kendo-toolbar-button>
+            <kendo-toolbar-button class="button-save" [text]="'บันทึก'" (click)="save()" [disabled]="!form.valid"></kendo-toolbar-button>
+        </kendo-toolbar>
+    </div>
+
+    <form class="form-group" [formGroup]="form">
+        <div class="row g-3">
+            <div class="col-12 col-lg-6 col-xl-4">
+                <label class="form-label">รหัสพนักงาน<span class="text-danger">*</span></label>
+                <input class="form-control" formControlName="employee_ID" [placeholder]="'กรอกข้อมูล'" />
+                <div class="text-danger"
+                    *ngIf="(form.get('employee_ID')?.touched || submitted) 
+                        && form.get('employee_ID')?.hasError('required')">
+                    จำเป็นต้องกรอกข้อมูล
+                </div>
+                <div class="text-danger"
+                    *ngIf="(form.get('employee_ID')?.touched || submitted) 
+                        && form.get('employee_ID')?.hasError('pattern')">
+                    รหัสต้องเป็นตัวอักษร A–Z, a-z และตัวเลขเท่านั้น
+                </div>
+            </div>
+            <div class="col-12 col-lg-6 col-xl-4">
+                <label class="form-label">ชื่อ<span class="text-danger">*</span></label>
+                <input class="form-control" formControlName="employee_First_name" [placeholder]="'กรอกข้อมูล'" />
+                <div class="text-danger" *ngIf="(form.get('employee_First_name')?.touched || submitted) && form.get('employee_First_name')?.hasError('required')">จำเป็นต้องกรอกข้อมูล</div>
+            </div>
+            <div class="col-12 col-lg-6 col-xl-4">
+                <label class="form-label">นามสกุล<span class="text-danger">*</span></label>
+                <input class="form-control" formControlName="employee_Last_name" [placeholder]="'กรอกข้อมูล'"/>
+                <div class="text-danger" *ngIf="(form.get('employee_Last_name')?.touched || submitted) && form.get('employee_Last_name')?.hasError('required')">จำเป็นต้องกรอกข้อมูล</div>
+            </div>
+            <div class="Col-12 col-lg-6 col-xl-4">
+                <label class="form-label">แผนก<span class="text-danger">*</span></label>
+                <select class="form-select" formControlName="department_ID">
+                    <option value="">-- เลือกแผนก --</option>
+                    <option *ngFor="let d of department; trackBy: trackByDept" [value]="d.department_ID">
+                        {{ d.department_Name}}
+                    </option>
+                </select>
+                <div class="text-danger"
+                    *ngIf="(form.get('department_ID')?.touched || submitted) && form.get('department_ID')?.hasError('required')">
+                    กรุณาเลือกแผนก
+                </div>
+            </div>
+            <div class="col-12 col-lg-6 col-xl-4">
+                <label class="form-label">เพศ<span class="text-danger">*</span></label>
+
+                <select class="form-select" formControlName="gender">
+                    <option value="">-- เลือกเพศ --</option>
+                    <option value="ชาย">ชาย</option>
+                    <option value="หญิง">หญิง</option>
+                    <option value="อื่นๆ">อื่น ๆ</option>
+                </select>
+
+                <div class="text-danger"
+                    *ngIf="(form.get('gender')?.touched || submitted) && form.get('gender')?.hasError('required')">
+                    กรุณาเลือกเพศ
+                </div>
+            </div>
+            <div class="col-12 col-lg-6 col-xl-4">
+                <label class="form-label">วันเกิด<span class="text-danger">*</span></label>
+                <input type="date" class="form-control" formControlName="date_of_Birth" [max]="today">
+                <div class="text-danger" 
+                    *ngIf="(form.get('date_of_Birth')?.touched || submitted) 
+                        && (form.get('date_of_Birth')?.hasError('required') || form.get('date_of_Birth')?.hasError('maxToday'))">
+                    กรุณาเลือกวันเกิด
+                </div>
+            </div>
+            <div class="col-12 col-lg-6 col-xl-4">
+                <label class="form-label">ที่อยู่</label>
+                <textarea class="form-control" formControlName="employee_Address" rows="2" placeholder="กรอกที่อยู่"></textarea>
+                <div class="text-danger"
+                    *ngIf="(form.get('employee_Address')?.touched || submitted) && form.get('employee_Address')?.hasError('required')">
+                    กรุณากรอกที่อยู่
+                </div>
+            </div>
+            <div class="col-12 col-lg-6 col-xl-4">
+                <label class="form-label">รูปพนักงาน</label>
+
+                <input type="file" style="display:none"
+                        class="form-control"
+                        accept="image/*"
+                        (change)="onFileSelected($event)">
+            </div>
+
+        </div>
+    </form>
+
+</div>

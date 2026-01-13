@@ -1,0 +1,50 @@
+<div class="container">
+    <div class="page-title">
+        <h1>รายชื่อพนักงาน</h1>
+        <button class="home-btn" routerLink="/">กลับหน้า Home</button>
+    </div>
+
+    <kendo-grid class="kendo-grid-full-screen" [data]="gridData" [pageSize]="state.take" [skip]="state.skip" [pageable]="true" (dataStateChange)="onStateChange($event)">
+        <ng-template kendoGridToolbarTemplate>
+            <button kendoButton class="k-button k-button-primary" (click)="addHandler()">เพิ่มพนักงาน</button>
+        </ng-template>
+
+        <kendo-grid-command-column [width]="100">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <div class="cmd-center">
+                    <button kendoButton icon="edit" look="clear" [svgIcon]="pencilIcon" (click)="editHandler(dataItem)"></button>
+                    <button kendoButton icon="delete" look="clear" [svgIcon]="trashIcon" (click)="deleteHandler(dataItem)"></button>
+                </div>
+            </ng-template>
+        </kendo-grid-command-column>
+        <kendo-grid-column field="employee_ID" [title]="'รหัสพนักงาน'" [width]="160"></kendo-grid-column>
+        <kendo-grid-column field="employee_First_name" [title]="'ชื่อ'" [width]="140"></kendo-grid-column>
+        <kendo-grid-column field="employee_Last_name" [title]="'นามสกุล'" [width]="140"></kendo-grid-column>
+        <kendo-grid-column field="department_ID" [title]="'แผนก'" [width]="140"></kendo-grid-column>
+        <kendo-grid-column field="gender" [title]="'เพศ'" [width]="120"></kendo-grid-column>
+        <kendo-grid-column field="date_of_Birth" [title]="'วันเดือนปีเกิด'" [width]="120">
+            <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                {{ dataItem.date_of_Birth | date:'dd/MM/yyyy' }}
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="date_Joined" [title]="'วันที่เพิ่ม'" [width]="140">
+            <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                {{ dataItem.date_Joined | date:'dd/MM/yyyy HH:mm:ss' }}
+            </ng-template></kendo-grid-column>
+        <kendo-grid-column field="employee_Address" [title]="'ที่อยู่'" [width]="280"></kendo-grid-column>
+         <kendo-grid-column [title]="'รูป'" [width]="100">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <div class="photo-cell">
+                    <ng-container *ngIf="dataItem.photo; else noPhoto">
+                        <a class="photo-link" href="javascript:void(0)" (click)="openPhoto(dataItem.photo)">
+                            ดูรูป
+                        </a>
+                    </ng-container>
+
+                    <ng-template #noPhoto> - </ng-template>
+                </div>
+            </ng-template>
+        </kendo-grid-column>
+
+    </kendo-grid>
+</div>

@@ -1,0 +1,25 @@
+<div class="container">
+    <div class="page-title">
+        <h1>แผนก</h1>
+        <button class="home-btn" routerLink="/">กลับหน้า Home</button>
+    </div>
+
+    <kendo-grid class="kendo-grid-full-screen" [data]="gridData" [pageSize]="state.take" [skip]="state.skip" [pageable]="true" (dataStateChange)="onStateChange($event)">
+        <ng-template kendoGridToolbarTemplate>
+            <button kendoButton class="k-button k-button-primary" (click)="addHandler()">เพิ่มแผนก</button>
+        </ng-template>
+
+        <kendo-grid-command-column [width]="100">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <div class="cmd-center">
+                    <button kendoButton icon="edit" look="clear" [svgIcon]="pencilIcon" (click)="editHandler(dataItem)"></button>
+                    <button kendoButton icon="delete" look="clear" [svgIcon]="trashIcon" (click)="deleteHandler(dataItem)"></button>
+                </div>
+            </ng-template>
+        </kendo-grid-command-column>
+        <kendo-grid-column field="department_ID" [title]="'รหัสแผนก'" [width]="160"></kendo-grid-column>
+        <kendo-grid-column field="department_Name" [title]="'ชื่อแผนก'" [width]="160"></kendo-grid-column>
+        <kendo-grid-column field="department_Address" [title]="'ที่อยู่แผนก'" [width]="160"></kendo-grid-column>
+        
+    </kendo-grid>
+</div>

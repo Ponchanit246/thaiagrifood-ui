@@ -1,0 +1,114 @@
+@import "@progress/kendo-theme-default/dist/all.css";
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+
+body {
+    font-size: 16px;
+}
+
+kendo-grid {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+}
+
+.container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.page-title {
+    font-weight: 600;
+    margin-bottom: 16px;
+    margin-top: 16px;
+    justify-content: space-between;
+    flex-direction: row !important;
+    display: flex !important;
+}
+
+.page-title h1 {
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+.home-btn {
+  padding: 8px 16px;
+  border: 2px solid ;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.k-grid th {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.k-grid-table {
+    width: 100%;
+    table-layout: auto;
+}
+
+.k-grid .k-header .k-cell-inner {
+    justify-content: center;
+    text-align: center;
+}
+
+.kendo-grid-full-screen {
+    width: 100%;
+    height: calc(100vh - 120px);
+}
+
+.kendo-grid-full-screen {
+    height: calc(100vh - 120px);
+}
+
+.k-button-primary {
+    font-size: 16px;
+    border: 2px solid;
+    border-radius: 5px;
+    margin: 5px;
+    padding: 8px;
+    box-sizing: border-box;
+    min-width: 120px;
+}
+
+.k-button-primary:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px;
+}
+
+.k-toolbar .k-button {
+    font-size: 16px;
+    border: 2px solid;
+    border-radius: 5px;
+    margin: 5px;
+    padding: 8px;
+    box-sizing: border-box;
+    min-width: 120px;
+}
+
+.form-group {
+    font-size: 16px;
+    padding-top: 15px;
+}
+
+.form-label {
+    padding-right: 10px;
+}
+
+.form-control {
+    padding: 5px;
+}
+
+.form-control[type="file"] {
+  display: block !important;
+}
+
+.cmd-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+}

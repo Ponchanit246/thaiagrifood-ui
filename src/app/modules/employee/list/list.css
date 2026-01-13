@@ -1,0 +1,16 @@
+.photo-cell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.photo-link {
+  color: #1a73e8;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.photo-link:hover {
+  color: #0b5ed7;
+}

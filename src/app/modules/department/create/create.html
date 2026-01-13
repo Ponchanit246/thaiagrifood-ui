@@ -1,0 +1,46 @@
+<div class="container page">
+    <div class="page-title">
+        <h1>เพิ่มข้อมูลแผนก</h1>
+    </div>
+
+    <div>
+        <kendo-toolbar>
+            <kendo-toolbar-button [text]="'<< ย้อนกลับ'" (click)="back()"></kendo-toolbar-button>
+            <kendo-toolbar-button class="button-save" [text]="'บันทึก'" (click)="save()" [disabled]="!form.valid"></kendo-toolbar-button>
+        </kendo-toolbar>
+    </div>
+
+    <form class="form-group" [formGroup]="form">
+        <div class="row g-3">
+            <div class="col-12 col-lg-6 col-xl-4">
+                <label class="form-label">รหัสแผนก<span class="text-danger">*</span></label>
+                <input class="form-control" formControlName="department_ID" [placeholder]="'กรอกข้อมูล'" />
+                <div class="text-danger"
+                    *ngIf="(form.get('department_ID')?.touched || submitted) 
+                        && form.get('department_ID')?.hasError('required')">
+                    จำเป็นต้องกรอกข้อมูล
+                </div>
+                <div class="text-danger"
+                    *ngIf="(form.get('department_ID')?.touched || submitted) 
+                        && form.get('department_ID')?.hasError('pattern')">
+                    รหัสต้องเป็นตัวอักษร A–Z, a-z และตัวเลขเท่านั้น
+                </div>
+            </div>
+            <div class="col-12 col-lg-6 col-xl-4">
+                <label class="form-label">ชื่อแผนก<span class="text-danger">*</span></label>
+                <input class="form-control" formControlName="department_Name" [placeholder]="'กรอกข้อมูล'" />
+                <div class="text-danger" 
+                    *ngIf="(form.get('department_Name')?.touched || submitted) 
+                        && form.get('department_Name')?.hasError('required')">
+                    จำเป็นต้องกรอกข้อมูล
+                </div>
+            </div>
+            <div class="col-12 col-lg-6 col-xl-4">
+                <label class="form-label">ที่อยู่แผนก</label>
+                <input class="form-control" formControlName="department_Address"/>
+            </div>
+        </div>
+    </form>
+
+
+</div>

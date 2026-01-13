@@ -1,0 +1,36 @@
+.home-container {
+  text-align: center;
+  padding: 40px;
+}
+
+.menu-grid {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.menu-card {
+  width: 250px;
+  padding: 30px;
+  border-radius: 12px;
+  background: #9bc9f7;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: 0.2s;
+  min-height: 200px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.menu-card:hover {
+  transform: translateY(-5px);
+  background: #e8f0fe;
+}
+
+.menu-card h2 {
+  margin-bottom: 10px;
+}
